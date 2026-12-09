@@ -8,68 +8,55 @@
 //
 //
 // Never recorded: commit messages, author names or e-mail addresses, account IDs or ARNs.
-check: string
-collected_at:           string
-// Logical name of the pipeline, never an ID.
-target:      string
-target_type: string
-repository:  string
-branch:      string
-// The UTC day the evidence covers (YYYY-MM-DD) and its half-open window, ISO times.
-covers_date: string
-window: {
-	start: string
-	end:   string
-}
-collection: {
-	// False when the window was not fully covered (history that does not reach back, a
-	// page cap, an applied record or a comparison that failed). An incomplete
-	// collection must never pass.
-	complete:             bool
-	source:               string
-	allowed_lag_minutes:  number
-	regions:              [...string]
-	executions_read:      number
-	changes_checked:      number
-	comparisons:          number
-	problems:             [...string]
-	limitations:          [...string]
-	generated_at:         string
+check!:      "changes-deployed"
+repository!:  string
+branch!:      string
+// False when the window was not fully covered (history that does not reach back, a
+// page cap, an applied record or a comparison that failed). An incomplete
+// collection must never pass.
+collection!: #CollectionMetadata & {
+	allowed_lag_minutes!:  number
+	regions!:              [...string]
+	executions_read!:      number
+	changes_checked!:      number
+	comparisons!:          number
+	problems!:             [...string]
+	limitations!:          [...string]
 }
 // The head of the branch and whether it is deployed (applied by a succeeded run, or
 // contained in a commit one applied).
-head: {
-	sha:                          string
-	committed_at:                 string
-	deployed:                     bool
-	deployed_by:                  "applied-itself" | "contained-in-later" | "none" | "unknown"
-	deployed_by_execution_status: string
+head!: {
+	sha!:                          string
+	committed_at!:                 string
+	deployed!:                     bool
+	deployed_by!:                  "applied-itself" | "contained-in-later" | "none" | "unknown"
+	deployed_by_execution_status!: string
 }
 // The newest execution, or null if there is none in the window.
-latest_execution: null | #Execution
+latest_execution!: null | #Execution
 // Executions in the window, newest first (a bounded list).
-executions: [...#Execution]
+executions!: [...#Execution]
 // One entry per pull request merged into the branch in the window, oldest first.
-merged_commits: [...{
-	sha:                          string
-	merged_at:                    string
-	deployed:                     bool
-	deployed_by:                  "applied-itself" | "contained-in-later" | "none" | "unknown"
+merged_commits!: [...{
+	sha!:                          string
+	merged_at!:                    string
+	deployed!:                     bool
+	deployed_by!:                  "applied-itself" | "contained-in-later" | "none" | "unknown"
 	// Status of the run that settled it (succeeded) or of the earliest run that tried
 	// after the merge; "none" when no run started after it.
-	deployed_by_execution_status: string
+	deployed_by_execution_status!: string
 }]
 
 #Execution: {
 	// The commit the execution built; null if the source revision was not a commit.
-	commit:  null | string
-	status:  "succeeded" | "failed" | "in-progress" | "stopped" | "superseded" | "unknown"
-	trigger: "webhook" | "manual" | "other"
-	started: string
-	finished: null | string
+	commit!:  null | string
+	status!:  "succeeded" | "failed" | "in-progress" | "stopped" | "superseded" | "unknown"
+	trigger!: "webhook" | "manual" | "other"
+	started!: string
+	finished!: null | string
 	// The Apply step's exported record; null when absent.
-	applied:     null | bool
-	applied_sha: null | string
+	applied!:     null | bool
+	applied_sha!: null | string
 	// For a failed or stopped run: whether a later success deployed its commit (or one
 	// containing it); null when that could not be established.
 	recovered?: null | bool

@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 import yaml
 
-from . import checks, day, environment
+from . import checks, day, environment, evidence_schema
 from .evaluate import evaluate
 from .fedramp import ROOT
 
@@ -46,7 +46,7 @@ def validate_evidence(schema, path, check, target, date):
             or check["kind"] == "event" and doc.get("covers_date") != date):
         raise ValueError("evidence does not match the collector contract")
     datetime.strptime(doc["collected_at"], "%Y-%m-%dT%H:%M:%SZ")
-    vet = subprocess.run(["cue", "vet", "-c", schema, path], capture_output=True, text=True, timeout=60)
+    vet = evidence_schema.vet(schema, path, timeout=60)
     if vet.returncode:
         raise ValueError("evidence schema: " + vet.stderr.strip())
 

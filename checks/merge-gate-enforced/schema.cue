@@ -2,45 +2,43 @@
 // repository's branch-protection config, as fetched by the collector.
 // Matches fixtures/{pass,fail}.json.
 //
-check: string
-collected_at:           string
-target: string
-repository:             string
-branch:                 string
+check!:      "merge-gate-enforced"
+repository!:             string
+branch!:                 string
 // How approval before merge is required, normalized by the collector from GitHub
 // required reviews or the merge bot's (Prow Tide) configuration.
-approval_gate: {
-	mechanism:          "github-required-reviews" | "prow-tide" | "none"
-	requires_approval:  bool
+approval_gate!: {
+	mechanism!:          "github-required-reviews" | "prow-tide" | "none"
+	requires_approval!:  bool
 	// GitHub itself stops a merge that skips the gate; otherwise it can be bypassed.
-	enforced_on_github: bool
+	enforced_on_github!: bool
 	queries_without_approval?: [...string]
 }
 // false when GitHub reports the branch as not protected at all; then
 // `protection` is empty.
-protected: bool
-protection: {
+protected!: bool
+protection!: {
 	// GitHub omits keys that are not configured, and all of them when the branch
 	// is unprotected.
 	required_pull_request_reviews?: {
-		required_approving_review_count: number
+		required_approving_review_count!: number
 		dismiss_stale_reviews?:          bool
 		require_code_owner_reviews?:     bool
 	}
 	required_status_checks?: null | {
-		strict:    bool
-		contexts: [...string]
+		strict!:    bool
+		contexts!: [...string]
 	}
 	enforce_admins?: {
-		enabled: bool
+		enabled!: bool
 	}
 	allow_force_pushes?: {
-		enabled: bool
+		enabled!: bool
 	}
 	allow_deletions?: {
-		enabled: bool
+		enabled!: bool
 	}
 	required_linear_history?: {
-		enabled: bool
+		enabled!: bool
 	}
 }

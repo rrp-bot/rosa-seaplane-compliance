@@ -25,10 +25,10 @@ Each check's `check.yaml` names its requirements and explains how the check supp
 | `out/sdr.json` and `out/sdr.html` | Machine-readable and human-readable versions of the same SDR. The builder combines check results with team explanations and coverage gaps for KSIs and applicable FedRAMP rules. | Shared through the trust center stub |
 | `out/metrics.json` | Daily KSI history, including days when checks did not run, plus summaries for the past 30 and 365 days. | Shared through the trust center stub |
 
-`make run` validates collector JSON against the collector contract and CUE schema,
-then evaluates it with Conftest. Evidence is grouped by target, with target names
-percent-encoded in paths. The runner records errors in `results.json` and stores
-their diagnostics under `logs/`.
+`make run` validates collector JSON against the shared evidence contract and the
+check-specific CUE schema, then evaluates it with Conftest. Evidence is grouped by target,
+with target names percent-encoded in paths. The runner records errors in `results.json` and
+stores their diagnostics under `logs/`.
 
 The target directories prepare inputs for a future complyctl integration. Before
 scanning a directory, use the run's results and selected check scope to verify

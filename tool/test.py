@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 
+from . import evidence_schema
 from .checks import ROOT, load, sources
 
 
@@ -28,7 +29,7 @@ def main():
             if proc.returncode != expected or not json.loads(proc.stdout) or (
                     expected and not any(row.get("failures") for row in json.loads(proc.stdout))):
                 raise ValueError(f"{path}: unexpected policy result: {proc.stdout} {proc.stderr}")
-            run("cue", "vet", "-c", folder / "schema.cue", path)
+            evidence_schema.vet(folder / "schema.cue", path, check=True)
         run("conftest", "test", folder / "fixtures/pass.json", *policies, "--all-namespaces")
     for folder in [ROOT / "tests", *folders]:
         run(sys.executable, "-I", "-m", "unittest", "discover", "-f", "-s", folder,
